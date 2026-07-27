@@ -17,6 +17,7 @@ int	ft_printf(const char *format, ...)
 	va_list	args;
 	int		i;
 	int		count;
+	int		printed;
 
 	i = 0;
 	count = 0;
@@ -26,12 +27,16 @@ int	ft_printf(const char *format, ...)
 		if (format[i] == '%')
 		{
 			i++;
-			count += ft_put_format(format[i], args);
+			printed = ft_put_format(format[i], args);
 		}
 		else
+			printed = ft_putchar(format[i]);
+		if (printed == -1)
 		{
-			count += ft_putchar(format[i]);
+			va_end(args);
+			return (-1);
 		}
+		count += printed;
 		i++;
 	}
 	va_end(args);

@@ -56,6 +56,19 @@ int	main(void)
 }
 ```
 
+Save the example as `main.c`, then compile and run it with:
+
+```sh
+cc -Wall -Wextra -Werror main.c -L. -lftprintf -o ft_printf_example
+./ft_printf_example
+```
+
+Run `make` before the compile command so that `libftprintf.a` exists in the
+current directory.
+
+Like the standard `printf`, `ft_printf` returns the number of characters
+written. If writing to standard output fails, it returns `-1`.
+
 ## Algorithm And Data Structure
 
 The main data structure is `va_list`, provided by `<stdarg.h>`. `ft_printf`
@@ -72,8 +85,10 @@ higher digits, then the last digit. This avoids heap allocation and keeps the
 implementation small. Pointers are printed as `0x` followed by the address in
 lowercase hexadecimal, while null pointers are printed as `(nil)`.
 
-Each helper returns the number of characters it printed, and `ft_printf` adds
-those values together to return the same kind of count as the original `printf`.
+Each helper returns the number of characters it printed, or `-1` if output
+fails. `ft_printf` immediately propagates that error; otherwise, it adds the
+helper results together to return the same kind of count as the original
+`printf`.
 
 ## Resources
 

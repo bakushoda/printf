@@ -15,7 +15,8 @@
 
 int	ft_putchar(char c)
 {
-	write(1, &c, 1);
+	if (write(1, &c, 1) != 1)
+		return (-1);
 	return (1);
 }
 
@@ -28,7 +29,8 @@ int	ft_putstr(char *s)
 		s = "(null)";
 	while (s[i])
 	{
-		ft_putchar(s[i]);
+		if (ft_putchar(s[i]) == -1)
+			return (-1);
 		i++;
 	}
 	return (i);
